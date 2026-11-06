@@ -10,6 +10,7 @@
     };
 
     home.packages = with pkgs; [
+      wordcraft
       mpv
       obsidian
       vesktop

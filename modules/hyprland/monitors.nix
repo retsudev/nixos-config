@@ -3,7 +3,7 @@
     output = "";
     mode = "preferred";
     position = "auto";
-    scale = 1.2;
+    scale = 1.0;
   };
 in {
   flake.modules.homeManager.hyprlandMonitors = {...}: {

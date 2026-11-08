@@ -32,7 +32,6 @@
       cava
       tty-clock
       tldr
-      inputs.undo.packages.${pkgs.stdenv.hostPlatform.system}.default
     ];
   };
 }

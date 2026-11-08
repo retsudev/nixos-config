@@ -11,6 +11,7 @@
       cargo
       rustfmt
       clippy
+      rustlings
       jdk21
       maven
       gradle

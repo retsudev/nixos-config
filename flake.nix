@@ -28,8 +28,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    undo.url = "github:edaywalid/undo";
-
     serpantinum.url = "github:ilyamiro/serpantinum";
   };
 

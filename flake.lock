@@ -197,11 +197,11 @@
         "ski": "ski"
       },
       "locked": {
-        "lastModified": 1794136421,
-        "narHash": "sha256-6kwVXyhm2r4NYvo/nY4vQ8/NeNW0QeMP/bXZnhN3H5k=",
+        "lastModified": 1794144806,
+        "narHash": "sha256-yPbFIFxwWYucXLZutkm5DMK9eC/NevEBND1SolmXy2Q=",
         "owner": "ilyamiro",
         "repo": "serpantinum",
-        "rev": "afb537f6070690c39fa7326aba3222e3e8d3ca58",
+        "rev": "4e6f2fbd27ba96ca58f8ce42d4c0c7c49f44727e",
         "type": "github"
       },
       "original": {

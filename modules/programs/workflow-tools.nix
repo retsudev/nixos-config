@@ -24,7 +24,7 @@
           email = "gamershpw@gmail.com";
         };
         ui.editor = "nvim";
-        ui.defaul-tcommand = "log";
+        ui.default-command = "log";
       };
     };
 

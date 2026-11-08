@@ -23,6 +23,25 @@
 in {
   flake.modules.homeManager.hyprlandLayouts = {...}: {
     wayland.windowManager.hyprland.settings = {
+      gesture = map (direction: let
+        focusDirection = if direction == "left" then "r" else "l";
+      in {
+        _args = [
+          {
+            fingers = 3;
+            inherit direction;
+            action = lua ''
+              function()
+                local workspace = hl.get_active_workspace()
+                if workspace and workspace.tiled_layout == "scrolling" then
+                  hl.dispatch(hl.dsp.layout(${builtins.toJSON "focus ${focusDirection}"}))
+                end
+              end
+            '';
+          }
+        ];
+      }) ["left" "right"];
+
       config = {
         general = {
           layout = "scrolling";
@@ -62,7 +81,7 @@ in {
           hl.dispatch(hl.dsp.window.float({ action = "unset" }))
         end
       '')
-      (luaBind "SUPER + TAB" ''
+      (luaBind "SUPER + l" ''
         local layout = hl.get_config("general.layout")
         local nextLayout = layout == "scrolling" and "dwindle" or "scrolling"
         local nextGapsOut = nextLayout == "scrolling"
@@ -88,10 +107,6 @@ in {
       (layoutBind "SUPER + SHIFT + period" (dispatch "move +col") "")
 
       # Existing window movement, focus and resize bindings now live together here.
-      (luaBind "SUPER + code:43" ''hl.dispatch(hl.dsp.focus({ direction = "left" }))'')
-      (luaBind "SUPER + code:44" ''hl.dispatch(hl.dsp.focus({ direction = "down" }))'')
-      (luaBind "SUPER + code:45" ''hl.dispatch(hl.dsp.focus({ direction = "up" }))'')
-      (luaBind "SUPER + code:46" ''hl.dispatch(hl.dsp.focus({ direction = "right" }))'')
       (luaBind "SUPER + CTRL + left" ''hl.dispatch(hl.dsp.window.swap({ direction = "l" }))'')
       (luaBind "SUPER + CTRL + right" ''hl.dispatch(hl.dsp.window.swap({ direction = "r" }))'')
       (luaBind "SUPER + CTRL + up" ''hl.dispatch(hl.dsp.window.swap({ direction = "u" }))'')

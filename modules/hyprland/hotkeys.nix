@@ -52,7 +52,6 @@
         (bind "SUPER + e" "${terminal} -e ${fileManager}")
         (bind "SUPER + SHIFT + e" "ski")
         (bind "SUPER + SHIFT + r" "serpantinum reload")
-        (bind "SUPER + c" "serpantinum msg toggle clipboard")
         (bind "SUPER + space" "serpantinum msg toggle launcher")
         (bind "SUPER + SHIFT + space" "serpantinum msg toggle system")
         (bind "SUPER + b" "serpantinum msg toggle system")
@@ -61,7 +60,6 @@
         (bind "SUPER + d" "serpantinum msg toggle calendar")
         (bind "SUPER + n" "serpantinum msg toggle network")
         (bind "SUPER + v" "serpantinum msg toggle clipboard")
-        (bind "SUPER + g" "serpantinum msg toggle guide")
         (bind "SUPER + slash" "serpantinum msg toggle settings")
       ]
       ++ workspaceBinds

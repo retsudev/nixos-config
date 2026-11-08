@@ -23,21 +23,12 @@
 in {
   flake.modules.homeManager.hyprlandLayouts = {...}: {
     wayland.windowManager.hyprland.settings = {
-      gesture = map (direction: let
-        focusDirection = if direction == "left" then "r" else "l";
-      in {
+      gesture = map (direction: {
         _args = [
           {
             fingers = 3;
             inherit direction;
-            action = lua ''
-              function()
-                local workspace = hl.get_active_workspace()
-                if workspace and workspace.tiled_layout == "scrolling" then
-                  hl.dispatch(hl.dsp.layout(${builtins.toJSON "focus ${focusDirection}"}))
-                end
-              end
-            '';
+            action = "scroll_move";
           }
         ];
       }) ["left" "right"];

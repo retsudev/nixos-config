@@ -27,7 +27,6 @@
       url = "github:sadjow/codex-cli-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-
     serpantinum.url = "github:ilyamiro/serpantinum";
   };
 

@@ -14,6 +14,7 @@
       mpv
       obsidian
       vesktop
+      prismlauncher
       adwaita-icon-theme
       cliphist
       nerd-fonts.symbols-only

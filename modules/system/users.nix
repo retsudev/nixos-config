@@ -4,7 +4,7 @@
 
     users.users.retsudev = {
       isNormalUser = true;
-      extraGroups = ["wheel" "networkmanager" "video" "audio" "input"];
+      extraGroups = ["wheel" "networkmanager" "video" "audio" "input" "uinput"];
       shell = pkgs.fish;
     };
   };

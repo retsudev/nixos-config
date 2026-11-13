@@ -12,6 +12,7 @@
     home.packages = with pkgs; [
       wordcraft
       mpv
+      aseprite
       obsidian
       vesktop
       prismlauncher

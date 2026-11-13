@@ -37,6 +37,9 @@
       vim
     ];
 
+
+    # Temporary
+    hardware.uinput.enable = true;
     boot.kernelPackages = pkgs.linuxPackages_latest;
     networking.hostName = "nixos";
     networking.networkmanager.enable = true;

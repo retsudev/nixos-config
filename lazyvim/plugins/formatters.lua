@@ -26,6 +26,15 @@ return {
       dap = false,
       dap_main = false,
       test = false,
+      settings = {
+        java = {
+          inlayHints = {
+            parameterNames = {
+              enabled = "none",
+            },
+          },
+        },
+      },
     },
   },
   {

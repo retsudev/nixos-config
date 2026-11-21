@@ -50,8 +50,9 @@ in {
           extend_border_grab_area = 50;
         };
         scrolling = {
-          # A lone tiled column fills the monitor, matching dwindle's single window.
-          fullscreen_on_one_column = true;
+          # Let a lone column be resized while keeping it centered on screen.
+          fullscreen_on_one_column = false;
+          focus_fit_method = 0;
           # Keep focus at the first or last column instead of wrapping around.
           wrap_focus = false;
           # Width presets cycled by `colresize +conf`.

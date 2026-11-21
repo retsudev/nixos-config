@@ -120,6 +120,11 @@
   ];
   windowRules = [
     {
+      name = "zen-browser-maximized-on-open";
+      match.class = "^zen$";
+      maximize = true;
+    }
+    {
       name = "kitty-opacity";
       match.class = "^kitty$";
       opacity = "0.93 override";

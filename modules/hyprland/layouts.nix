@@ -52,7 +52,8 @@ in {
         scrolling = {
           # Let a lone column be resized while keeping it centered on screen.
           fullscreen_on_one_column = false;
-          focus_fit_method = 0;
+          # Center only when the workspace has a single column; fit multiple columns into view.
+          focus_fit_method = 1;
           # Keep focus at the first or last column instead of wrapping around.
           wrap_focus = false;
           # Width presets cycled by `colresize +conf`.

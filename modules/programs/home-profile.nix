@@ -4,6 +4,7 @@
       self.modules.homeManager.cli-tools
       self.modules.homeManager.developer-tools
       self.modules.homeManager.desktop-apps
+      self.modules.homeManager.prism-launcher
       self.modules.homeManager.workflow-tools
       self.modules.homeManager.fish
       self.modules.homeManager.kitty

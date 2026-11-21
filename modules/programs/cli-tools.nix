@@ -32,6 +32,7 @@
       cava
       tty-clock
       tldr
+      timg
     ];
   };
 }

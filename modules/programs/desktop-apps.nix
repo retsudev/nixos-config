@@ -1,4 +1,4 @@
-{...}: {
+{inputs, ...}: {
   flake.modules.homeManager.desktop-apps = {pkgs, ...}: {
     home.pointerCursor = {
       enable = true;
@@ -18,6 +18,9 @@
       adwaita-icon-theme
       cliphist
       nerd-fonts.symbols-only
+      (inputs.chatgpt-desktop.packages.${pkgs.stdenv.hostPlatform.system}.default.overrideAttrs (old: {
+        buildInputs = (old.buildInputs or []) ++ [pkgs.tpm2-tss];
+      }))
     ];
   };
 }

@@ -18,7 +18,7 @@
         fr = "rm -rf";
       };
       functions.mp3 = {
-        description = "Download a URL as a high-quality MP3 with square cover art";
+        description = "Download a URL as a high-quality MP3 with track tags and square cover art";
         body = ''
           if test (count $argv) -ne 1
             echo "Usage: mp3 <URL>" >&2
@@ -27,10 +27,13 @@
 
           yt-dlp \
             --cookies-from-browser "firefox:/home/retsudev/.config/zen/v6k7apud.Default Profile" \
+            --extractor-args "youtube:player_js_variant=tv" \
+            --no-playlist \
             --output "%(title)s.%(ext)s" \
             --extract-audio \
             --audio-format mp3 \
             --audio-quality 0 \
+            --embed-metadata \
             --embed-thumbnail \
             --convert-thumbnails jpg \
             --ppa "EmbedThumbnail+ffmpeg_o:-vf scale=640:640:force_original_aspect_ratio=increase,crop=640:640 -c:v mjpeg" \

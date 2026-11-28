@@ -120,6 +120,12 @@
   ];
   windowRules = [
     {
+      name = "ski-file-chooser";
+      match.class = "^ski-chooser$";
+      float = true;
+      center = true;
+    }
+    {
       name = "zen-browser-maximized-on-open";
       match.class = "^zen$";
       maximize = true;

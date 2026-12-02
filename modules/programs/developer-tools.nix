@@ -23,6 +23,7 @@
       nodejs
       typescript
       prettier
+      zed-editor
     ];
   };
 }

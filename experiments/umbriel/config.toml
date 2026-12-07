@@ -1,0 +1,91 @@
+# From a terminal in Hyprland, at the root of this repository:
+# nix shell github:noctalia-dev/umbriel -c bash "$PWD/experiments/umbriel/run.sh"
+
+[general]
+mod_key = "Alt"
+autostart = []
+
+[layout]
+mode = "scrolling"
+gap = 6
+
+[layout.struts]
+top = 10
+right = 10
+bottom = 10
+left = 10
+
+[layout.scrolling]
+default_extent_fraction = 0.5
+center_underfull_strip = true
+center_focused = "never"
+
+[appearance]
+border_width = 0
+
+[keybinds]
+"Mod+T" = { action = "spawn kitty -o linux_display_server=wayland", repeat = false }
+"Mod+Q" = { action = "window-close", repeat = false }
+"Mod+Escape" = { action = "session-quit", repeat = false }
+"Mod+F1" = { action = "workspace-set-layout scrolling", repeat = false }
+"Mod+F2" = { action = "workspace-set-layout dwindle", repeat = false }
+"Mod+F3" = { action = "workspace-set-layout master", repeat = false }
+"Mod+F4" = { action = "workspace-set-layout stacking", repeat = false }
+"Mod+O" = { action = "overview-toggle", repeat = false }
+"Mod+W" = { action = "column-toggle-tabbed", repeat = false }
+"Mod+F" = { action = "window-toggle-floating", repeat = false }
+"Mod+Ctrl+F" = { action = "window-toggle-fullscreen", repeat = false }
+"Mod+Shift+F" = { action = "window-toggle-fullscreen", repeat = false }
+
+# Focus, swap, and resize follow the Hyprland arrow-key bindings.
+"Mod+Left" = "window-focus-left"
+"Mod+Right" = "window-focus-right"
+"Mod+Up" = "window-focus-up"
+"Mod+Down" = "window-focus-down"
+"Mod+Ctrl+Left" = "window-swap-left"
+"Mod+Ctrl+Right" = "window-swap-right"
+"Mod+Ctrl+Up" = "window-swap-up"
+"Mod+Ctrl+Down" = "window-swap-down"
+"Mod+Shift+Left" = "window-modify-primary-extent -0.1"
+"Mod+Shift+Right" = "window-modify-primary-extent 0.1"
+"Mod+Shift+Up" = "window-modify-secondary-extent -0.05"
+"Mod+Shift+Down" = "window-modify-secondary-extent 0.05"
+"Mod+Shift+Comma" = "layout-scroll-left"
+"Mod+Shift+Period" = "layout-scroll-right"
+"Mod+Comma" = { action = "window-consume-or-expel-left", repeat = false }
+"Mod+Period" = { action = "window-consume-or-expel-right", repeat = false }
+
+"Mod+1" = "workspace-switch 1"
+"Mod+2" = "workspace-switch 2"
+"Mod+3" = "workspace-switch 3"
+"Mod+4" = "workspace-switch 4"
+"Mod+5" = "workspace-switch 5"
+"Mod+6" = "workspace-switch 6"
+"Mod+7" = "workspace-switch 7"
+"Mod+8" = "workspace-switch 8"
+"Mod+9" = "workspace-switch 9"
+"Mod+0" = "workspace-switch 10"
+"Mod+Shift+1" = "window-move-to-workspace 1"
+"Mod+Shift+2" = "window-move-to-workspace 2"
+"Mod+Shift+3" = "window-move-to-workspace 3"
+"Mod+Shift+4" = "window-move-to-workspace 4"
+"Mod+Shift+5" = "window-move-to-workspace 5"
+"Mod+Shift+6" = "window-move-to-workspace 6"
+"Mod+Shift+7" = "window-move-to-workspace 7"
+"Mod+Shift+8" = "window-move-to-workspace 8"
+"Mod+Shift+9" = "window-move-to-workspace 9"
+"Mod+Shift+0" = "window-move-to-workspace 10"
+"Mod+BackSpace" = { action = "scratchpad-toggle", repeat = false }
+"Mod+Ctrl+BackSpace" = { action = "window-move-to-scratchpad", repeat = false }
+"Mod+Shift+BackSpace" = { action = "window-restore-from-scratchpad", repeat = false }
+
+# Run `serpantinumd start` in a nested Kitty window before using these.
+"Mod+Space" = { action = "spawn serpantinum msg toggle launcher", repeat = false }
+"Mod+Shift+Space" = { action = "spawn serpantinum msg toggle system", repeat = false }
+"Mod+B" = { action = "spawn serpantinum msg toggle system", repeat = false }
+"Mod+M" = { action = "spawn serpantinum msg toggle music", repeat = false }
+"Mod+P" = { action = "spawn serpantinum msg toggle wallpaper", repeat = false }
+"Mod+D" = { action = "spawn serpantinum msg toggle calendar", repeat = false }
+"Mod+N" = { action = "spawn serpantinum msg toggle network", repeat = false }
+"Mod+V" = { action = "spawn serpantinum msg toggle clipboard", repeat = false }
+"Mod+Slash" = { action = "spawn serpantinum msg toggle settings", repeat = false }

@@ -80,6 +80,8 @@
       shell = pkgs.fish;
     };
 
+    home-manager.users.retsudev = self.modules.homeManager.retsudev;
+
     desktop.autoLoginUser = "retsudev";
 
     # Do NOT change it

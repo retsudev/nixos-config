@@ -1,11 +1,5 @@
-{
-  inputs,
-  self,
-  ...
-}: {
-  flake.modules.nixos.home-manager = {config, ...}: {
-    imports = [inputs.home-manager.nixosModules.home-manager];
-
+{inputs, ...}: {
+  flake.modules.nixos.home-manager = {
     home-manager = {
       useGlobalPkgs = true;
       useUserPackages = true;
@@ -13,7 +7,6 @@
       extraSpecialArgs = {
         inherit inputs;
       };
-      users.retsudev = self.modules.homeManager.retsudev;
     };
   };
 }

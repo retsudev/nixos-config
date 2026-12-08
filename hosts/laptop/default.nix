@@ -12,6 +12,7 @@
       self.modules.nixos.desktop
       self.modules.nixos.throne
       self.modules.nixos.codex
+      inputs.home-manager.nixosModules.home-manager
       self.modules.nixos.home-manager
     ];
   };

@@ -1,5 +1,5 @@
-{...}: {
-  flake.modules.nixos.pcConfiguration = {
+{self, ...}: {
+  flake.modules.nixos.desktopConfiguration = {
     config,
     lib,
     pkgs,
@@ -14,6 +14,13 @@
       isNormalUser = true;
       extraGroups = ["wheel" "video" "audio" "input"] ++ lib.optional config.networking.networkmanager.enable "networkmanager";
       shell = pkgs.fish;
+    };
+
+    home-manager.users.retsu = {
+      imports = [self.modules.homeManager.zen-browser];
+
+      home.stateVersion = "26.11";
+      programs.fish.enable = true;
     };
   };
 }

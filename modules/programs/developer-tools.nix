@@ -1,5 +1,10 @@
 {...}: {
   flake.modules.homeManager.developer-tools = {pkgs, ...}: {
+    programs.lazygit = {
+      enable = true;
+      settings.os.editPreset = "nvim";
+    };
+
     home.packages = with pkgs; [
       gcc
       alejandra

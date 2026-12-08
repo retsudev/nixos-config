@@ -11,6 +11,7 @@
       self.modules.nixos.serpantinum
       self.modules.nixos.throne
       self.modules.nixos.codex
+      self.modules.nixos.file-transport
       inputs.home-manager-stable.nixosModules.home-manager
       self.modules.nixos.home-manager
     ];

@@ -14,31 +14,7 @@
         ga = "git add";
         gc = "git commit";
         gp = "git push";
-        n = "nvim";
         fr = "rm -rf";
-      };
-      functions.mp3 = {
-        description = "Download a URL as a high-quality MP3 with track tags and square cover art";
-        body = ''
-          if test (count $argv) -ne 1
-            echo "Usage: mp3 <URL>" >&2
-            return 2
-          end
-
-          yt-dlp \
-            --cookies-from-browser "firefox:/home/retsudev/.config/zen/v6k7apud.Default Profile" \
-            --extractor-args "youtube:player_js_variant=tv" \
-            --no-playlist \
-            --output "%(title)s.%(ext)s" \
-            --extract-audio \
-            --audio-format mp3 \
-            --audio-quality 0 \
-            --embed-metadata \
-            --embed-thumbnail \
-            --convert-thumbnails jpg \
-            --ppa "EmbedThumbnail+ffmpeg_o:-vf scale=640:640:force_original_aspect_ratio=increase,crop=640:640 -c:v mjpeg" \
-            $argv
-        '';
       };
       functions.rm = {
         description = "Refuse recursive force removal of filesystem root entries";
@@ -79,11 +55,37 @@
       enableFishIntegration = true;
     };
 
+    home.packages = with pkgs; [eza figlet];
+  };
+
+  flake.modules.homeManager.fish-laptop = {
+    programs.fish.shellAliases.n = "nvim";
+    programs.fish.functions.mp3 = {
+      description = "Download a URL as a high-quality MP3 with track tags and square cover art";
+      body = ''
+        if test (count $argv) -ne 1
+          echo "Usage: mp3 <URL>" >&2
+          return 2
+        end
+
+        yt-dlp \
+          --cookies-from-browser "firefox:/home/retsudev/.config/zen/v6k7apud.Default Profile" \
+          --extractor-args "youtube:player_js_variant=tv" \
+          --no-playlist \
+          --output "%(title)s.%(ext)s" \
+          --extract-audio \
+          --audio-format mp3 \
+          --audio-quality 0 \
+          --embed-metadata \
+          --embed-thumbnail \
+          --convert-thumbnails jpg \
+          --ppa "EmbedThumbnail+ffmpeg_o:-vf scale=640:640:force_original_aspect_ratio=increase,crop=640:640 -c:v mjpeg" \
+          $argv
+      '';
+    };
     programs.fish.functions."cpp-parallel" = {
       description = "Enter the parallel C++ development shell";
       body = "nix develop /home/retsudev/nix-config#parallel-cpp $argv";
     };
-
-    home.packages = with pkgs; [eza figlet];
   };
 }

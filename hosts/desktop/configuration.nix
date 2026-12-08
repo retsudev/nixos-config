@@ -22,17 +22,16 @@
       shell = pkgs.fish;
     };
 
-    home-manager.users.retsu = {
-      imports = [
-        self.modules.homeManager.umbriel
-        self.modules.homeManager.serpantinum
-        self.modules.homeManager.kitty
-        self.modules.homeManager.zen-browser
-        self.modules.homeManager.codex
-      ];
+    home-manager.users.retsu = self.modules.homeManager.desktop-profile;
 
-      home.stateVersion = "26.11";
-      programs.fish.enable = true;
-    };
+    environment.systemPackages = [pkgs.vim];
+    programs.steam.enable = true;
+    nixpkgs.config.allowUnfreePackages = [
+      "aseprite"
+      "corefonts"
+      "obsidian"
+      "steam"
+      "steam-unwrapped"
+    ];
   };
 }

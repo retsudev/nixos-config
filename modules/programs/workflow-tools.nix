@@ -1,5 +1,6 @@
 {...}: {
   flake.modules.homeManager.workflow-tools = {
+    config,
     pkgs,
     ...
   }: {
@@ -22,14 +23,9 @@
           name = "retsudev";
           email = "gamershpw@gmail.com";
         };
-        ui.editor = "nvim";
+        ui.editor = config.home.sessionVariables.EDITOR or "nvim";
         ui.default-command = "log";
       };
-    };
-
-    programs.lazygit = {
-      enable = true;
-      settings.os.editPreset = "nvim";
     };
 
     programs.yazi = {

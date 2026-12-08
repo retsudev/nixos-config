@@ -8,6 +8,7 @@
     modules = [
       self.modules.nixos.desktopConfiguration
       self.modules.nixos.throne
+      self.modules.nixos.codex
       inputs.home-manager-stable.nixosModules.home-manager
       self.modules.nixos.home-manager
     ];

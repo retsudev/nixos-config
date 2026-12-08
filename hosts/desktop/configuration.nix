@@ -17,7 +17,10 @@
     };
 
     home-manager.users.retsu = {
-      imports = [self.modules.homeManager.zen-browser];
+      imports = [
+        self.modules.homeManager.zen-browser
+        self.modules.homeManager.codex
+      ];
 
       home.stateVersion = "26.11";
       programs.fish.enable = true;

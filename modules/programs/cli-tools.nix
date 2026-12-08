@@ -15,6 +15,7 @@
       delta
       imagemagick
       ffmpeg
+      yt-dlp
       pulseaudio
       btop
       duf

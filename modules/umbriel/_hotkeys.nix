@@ -5,7 +5,6 @@
   ...
 }: let
   terminal = lib.getExe pkgs.kitty;
-  fileManager = lib.getExe pkgs.yazi;
   spawn = command: {
     action = "spawn ${command}";
     repeat = false;
@@ -39,7 +38,6 @@ in
 
     "Mod+T" = spawn terminal;
     "Mod+W" = spawn "zen";
-    "Mod+E" = spawn "${terminal} -e ${fileManager}";
     "Mod+Shift+E" = spawn "ski";
 
     "Mod+Shift+R" = spawn "serpantinum reload";

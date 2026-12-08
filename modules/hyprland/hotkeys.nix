@@ -7,7 +7,6 @@
     system = pkgs.stdenv.hostPlatform.system;
     terminal = lib.getExe pkgs.kitty;
     browser = lib.getExe self.packages.${system}.zen-browser;
-    fileManager = lib.getExe pkgs.yazi;
     workspaces = builtins.genList (index: index + 1) 10;
     workspaceKey = workspace:
       toString (
@@ -49,7 +48,6 @@
         (bindLua "SUPER + SHIFT + q" "hl.dsp.window.kill()")
         (bind "SUPER + t" terminal)
         (bind "SUPER + w" "zen")
-        (bind "SUPER + e" "${terminal} -e ${fileManager}")
         (bind "SUPER + SHIFT + e" "ski")
         (bind "SUPER + SHIFT + r" "serpantinum reload")
         (bind "SUPER + space" "serpantinum msg toggle launcher")

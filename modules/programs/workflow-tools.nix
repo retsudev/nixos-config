@@ -1,9 +1,5 @@
 {...}: {
-  flake.modules.homeManager.workflow-tools = {
-    config,
-    pkgs,
-    ...
-  }: {
+  flake.modules.homeManager.workflow-tools = {config, ...}: {
     programs.git = {
       enable = true;
       settings = {
@@ -25,24 +21,6 @@
         };
         ui.editor = config.home.sessionVariables.EDITOR or "nvim";
         ui.default-command = "log";
-      };
-    };
-
-    programs.yazi = {
-      enable = true;
-      enableFishIntegration = true;
-      plugins.wl-clipboard = pkgs.yaziPlugins.wl-clipboard;
-      keymap.mgr.prepend_keymap = [
-        {
-          on = "<C-y>";
-          run = "plugin wl-clipboard";
-          desc = "Copy selected files to system clipboard";
-        }
-      ];
-      settings.mgr = {
-        show_hidden = true;
-        sort_by = "natural";
-        sort_dir_first = true;
       };
     };
   };

@@ -11,7 +11,6 @@
       self.modules.nixos.steam
       self.modules.nixos.desktop
       self.modules.nixos.throne
-      self.modules.nixos.users
       self.modules.nixos.codex
       self.modules.nixos.home-manager
     ];

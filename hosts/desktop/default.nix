@@ -7,7 +7,6 @@
     specialArgs = {inherit inputs self;};
     modules = [
       self.modules.nixos.pcConfiguration
-      self.modules.nixos.users
     ];
   };
 }

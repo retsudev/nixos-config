@@ -7,6 +7,7 @@
     specialArgs = {inherit inputs self;};
     modules = [
       self.modules.nixos.desktopConfiguration
+      self.modules.nixos.desktopNvidia
       self.modules.nixos.throne
       self.modules.nixos.codex
       inputs.home-manager-stable.nixosModules.home-manager

@@ -38,7 +38,7 @@ in {
       action = "spawn ${cycleColumnWidth}";
       repeat = false;
     };
-    "Mod+O" = {
+    "Mod+Tab" = {
       action = "overview-toggle";
       repeat = false;
     };

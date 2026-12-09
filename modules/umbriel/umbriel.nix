@@ -4,7 +4,7 @@
     pkgs,
     ...
   }: let
-    workspaces = builtins.genList (index: toString (index + 1)) 10;
+    workspaces = builtins.genList (index: toString (index + 1)) 5;
     layout = import ./_layout.nix {inherit lib pkgs;};
     settings =
       layout
@@ -21,8 +21,9 @@
           autostart = ["Throne" "serpantinum lock"];
         };
 
-        # Named workspaces keep all ten shortcuts usable on every output, even
-        # when the workspaces are empty. Umbriel chooses the output mode and position.
+        output.DP-1.workspaces = workspaces;
+
+        # Keep the same named shortcuts on outputs that use dynamic workspaces.
         workspace = map (name: {inherit name;}) workspaces;
 
         keybinds = layout.keybinds // (import ./_hotkeys.nix {inherit lib pkgs workspaces;});

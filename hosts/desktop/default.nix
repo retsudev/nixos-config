@@ -8,6 +8,7 @@
     modules = [
       self.modules.nixos.desktopConfiguration
       self.modules.nixos.desktopNvidia
+      self.modules.nixos.gaming-apps
       self.modules.nixos.serpantinum
       self.modules.nixos.throne
       self.modules.nixos.codex

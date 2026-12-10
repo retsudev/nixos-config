@@ -3,6 +3,7 @@
     imports = [
       self.modules.homeManager.common-profile
       self.modules.homeManager.umbriel
+      self.modules.homeManager.lazyvim
       self.modules.homeManager.desktop-host-apps
     ];
 
@@ -11,8 +12,8 @@
     home = {
       stateVersion = "26.11";
       sessionVariables = {
-        EDITOR = "vim";
-        VISUAL = "vim";
+        EDITOR = "nvim";
+        VISUAL = "nvim";
       };
     };
   };

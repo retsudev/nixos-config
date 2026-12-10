@@ -37,7 +37,6 @@
 
     home-manager.users.retsu = self.modules.homeManager.desktop-profile;
 
-    environment.systemPackages = [pkgs.vim];
     programs.steam.enable = true;
     nixpkgs.config.allowUnfreePackages = [
       "aseprite"

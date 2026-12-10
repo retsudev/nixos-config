@@ -6,6 +6,8 @@
       self.modules.homeManager.desktop-host-apps
     ];
 
+    services.udiskie.tray = "never";
+
     home = {
       stateVersion = "26.11";
       sessionVariables = {

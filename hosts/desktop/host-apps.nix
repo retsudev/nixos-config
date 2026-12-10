@@ -5,6 +5,7 @@
     home.packages = with pkgs; [
       aseprite
       krita
+      (callPackage ./_helium.nix {})
     ];
   };
 }

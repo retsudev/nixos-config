@@ -41,8 +41,6 @@
     programs.steam.enable = true;
     nixpkgs.config.allowUnfreePackages = [
       "corefonts"
-      "discord-phoenix"
-      "obsidian"
       "steam"
       "steam-unwrapped"
     ];

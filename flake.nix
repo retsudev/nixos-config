@@ -38,7 +38,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     serpantinum.url = "github:ilyamiro/serpantinum";
-    nixcord.url = "github:4evy/nixcord";
   };
 
   # import flake-parts automatically

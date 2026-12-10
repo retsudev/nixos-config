@@ -30,22 +30,20 @@
     };
   };
 
-  flake.modules.homeManager.retsudev = {pkgs, ...}: {
+  flake.modules.homeManager.retsudev = {
     imports = [
       self.modules.homeManager.common-profile
       self.modules.homeManager.developer-tools
       self.modules.homeManager.fish-laptop
       self.modules.homeManager.hyprland
       self.modules.homeManager.lazyvim
-      self.modules.homeManager.prism-launcher
-      self.modules.homeManager.studio-package
+      self.modules.homeManager.laptop-host-apps
     ];
 
     home = {
       username = "retsudev";
       homeDirectory = "/home/retsudev";
       stateVersion = "26.05";
-      packages = [pkgs.aseprite];
       sessionVariables = {
         EDITOR = "nvim";
         VISUAL = "nvim";

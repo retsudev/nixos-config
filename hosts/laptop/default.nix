@@ -7,7 +7,6 @@
     specialArgs = {inherit inputs self;};
     modules = [
       self.modules.nixos.laptopConfiguration
-      self.modules.nixos.studio
       self.modules.nixos.steam
       self.modules.nixos.desktop
       self.modules.nixos.throne

@@ -1,6 +1,7 @@
 {self, ...}: {
   flake.modules.nixos.desktopConfiguration = {
     config,
+    inputs,
     lib,
     pkgs,
     ...
@@ -22,11 +23,25 @@
     nix.settings.experimental-features = ["nix-command" "flakes"];
 
     programs.fish.enable = true;
-    programs.umbriel.enable = true;
-
-    services.greetd = {
+    programs.umbriel = let
+      packages = inputs.umbriel.packages.${pkgs.stdenv.hostPlatform.system};
+    in {
       enable = true;
-      settings.default_session.command = "${pkgs.tuigreet}/bin/tuigreet --time --cmd ${config.programs.umbriel.package}/bin/start-umbriel";
+      package = packages.default;
+      portalPackage = packages.xdg-desktop-portal-umbriel;
+    };
+
+    services.greetd = let
+      umbrielSession = "${config.programs.umbriel.package}/bin/start-umbriel";
+    in {
+      enable = true;
+      settings = {
+        initial_session = {
+          command = umbrielSession;
+          user = "retsu";
+        };
+        default_session.command = "${pkgs.tuigreet}/bin/tuigreet --time --cmd ${umbrielSession}";
+      };
     };
 
     users.users.retsu = {

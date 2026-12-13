@@ -17,8 +17,8 @@
         then "0"
         else workspace;
     in [
-      (lib.nameValuePair "Mod+${key}" "workspace-switch --name ${workspace}")
-      (lib.nameValuePair "Mod+Shift+${key}" "window-move-to-workspace --name ${workspace}")
+      (lib.nameValuePair "Mod+${key}" "workspace-switch ${workspace}")
+      (lib.nameValuePair "Mod+Shift+${key}" "window-move-to-workspace ${workspace}")
     ])
     workspaces);
 in

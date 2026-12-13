@@ -9,6 +9,9 @@
 
     services.xserver.videoDrivers = ["nvidia"];
 
+    # greetd can start Umbriel before udev loads the NVIDIA DRM driver.
+    boot.kernelModules = ["nvidia_drm"];
+
     hardware.graphics = {
       enable = true;
       enable32Bit = true;

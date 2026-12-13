@@ -10,6 +10,42 @@
   };
 
   animation = {
+    beziers = {
+      smoothWindow = [0.16 0.77 0.33 1.0];
+      smoothIn = [0.12 0.8 0.39 1.0];
+      smoothOut = [0.4 0.0 0.6 1.0];
+    };
+    windows_in = {
+      style = "popin";
+      scale = 0.7;
+      duration_ms = 500;
+      curve = "smoothIn";
+    };
+    windows_out = {
+      style = "popin";
+      scale = 0.1;
+      duration_ms = 600;
+      curve = "smoothOut";
+    };
+    windows_move = {
+      duration_ms = 500;
+      curve = "smoothWindow";
+    };
+    windows_resize = {
+      duration_ms = 500;
+      curve = "smoothWindow";
+    };
+    windows_drag.physics = true;
+    workspaces = {
+      style = "slide";
+      duration_ms = 500;
+      curve = "smoothWindow";
+    };
+    layers = {
+      enabled = true;
+      duration_ms = 500;
+      curve = "smoothWindow";
+    };
     dialogs.dim = 0.0;
     dim_unfocused.enabled = false;
     scratchpad = {
